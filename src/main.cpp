@@ -20,7 +20,7 @@ static bool g_noclip = false, g_auto = false, g_used = false;
 static float g_speed = 1.f;
 static std::string g_name = "macro";
 
-static std::filesystem::path macroPath() {
+static auto macroPath() {
     return Mod::get()->getSaveDir() / (g_name + ".xbot");
 }
 
