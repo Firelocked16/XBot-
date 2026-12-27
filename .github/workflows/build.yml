@@ -1,16 +1,12 @@
-name: Build XBot (iOS)
+name: Build XBot
 on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: geode-sdk/build-geode-mod@main
+      - uses: geode-sdk/build-geode-mod-docker@main
         with:
           sdk: v6.1.0
-          target: iOS
-      - uses: actions/upload-artifact@v4
-        with:
-          name: XBot-iOS
-          path: '**/*.geode'
-          if-no-files-found: error
+          target: ios
+          upload: true
